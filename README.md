@@ -115,7 +115,23 @@ Source profile: `_sources/profiles/cdifCompositeProfile/cdifNIAID/`.
 GitHub Pages serves `main`, which is the current release. Changes are made on `updates`
 and reach `main` by pull request.
 
-## Changelog: v1.0.0
+## Changelog
+
+### v1.0.1
+
+Released 2026-12-03 (PRs #2-#7), synced from metadataBuildingBlocks main `ce7ca79e91`.
+
+- **Breaking for records built on CDIF 1.1:** the profile moved from CDIF core 1.1 to core 2.0,
+  so the catalog record must declare `https://w3id.org/cdif/core/2.0`. A record declaring only
+  `core/1.1` passes v1.0.0 and fails v1.0.1. The conformance URI `niaid/1.0` is unchanged.
+- SHACL: new `niaid/1.0` conformance advisory (Warning); labeledLink url rule is a Warning;
+  value checks now also run outside `sh:or` alternatives; name length floors lowered to 1
+  character; duplicate and colliding shape definitions removed.
+- The 29 converted examples re-converted and synced to CDIF 2.0.
+- Guide: references cdifCore, explains the namespaces, fixes stale catalog-record examples.
+- New: `cdifNIAIDStructuredSchema_properties.xlsx`, a property tree of the release schema.
+
+### v1.0.0
 
 First publication, 2026-11-09, from metadataBuildingBlocks main.
 
