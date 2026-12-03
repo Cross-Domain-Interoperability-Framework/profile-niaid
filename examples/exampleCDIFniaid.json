@@ -424,7 +424,7 @@
       "@type": [
         "schema:LinkRole"
       ],
-      "schema:linkRelationship": "nde:usageInfo",
+      "schema:linkRelationship": {"@id": "nde:usageInfo"},
       "schema:target": {
         "@type": [
           "schema:EntryPoint"
