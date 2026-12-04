@@ -4,7 +4,7 @@
 
 The **CDIF NIAID profile** (`cdifNIAID`) is a document-level CDIF profile for dataset records from the [NIAID Data Discovery Portal](https://data.niaid.nih.gov/). It composes cdifCore with niaidDataset, which constrains the NIAID (`nde:`), Bioschemas (`bios:`) and `cdifniaid:` properties those records carry.
 
-cdifDiscovery is not composed, because about one portal record in six has no discovery content. A record that has it also claims `https://w3id.org/cdif/discovery/1.1` as its own `conformsTo` entry, and is validated against that profile separately.
+cdifDiscovery is not composed, because about one portal record in six has no discovery content. A record that has it also claims `https://w3id.org/cdif/discovery/2.0` as its own `conformsTo` entry, and is validated against that profile separately.
 
 Records in this profile are made from the portal's API by the table-driven converter in [converters/NIAID](https://github.com/Cross-Domain-Interoperability-Framework/converters/tree/main/NIAID). Its [`cdifJSON-LD/`](https://github.com/Cross-Domain-Interoperability-Framework/converters/tree/main/NIAID/cdifJSON-LD) directory holds 140 converted portal records that validate against this profile.
 
@@ -87,7 +87,7 @@ This guide is written by hand, from the descriptions of the NIAID building block
 
 A cdifNIAID record uses the namespaces cdifCore uses (`schema:`, `dcterms:`, `dcat:`,
 `prov:`, `cdif:` and others, explained in the
-[cdifCore implementation guide](https://w3id.org/cdif/core/1.1/guide)). It adds three
+[cdifCore implementation guide](https://w3id.org/cdif/core/2.0/guide)). It adds three
 more for NIAID's own terms. The profile's JSON-LD context binds them, and the JSON
 Schema requires these exact IRIs when a record's `@context` declares the prefixes:
 
@@ -155,8 +155,8 @@ The cdifniaid terms:
 cdifNIAID composes cdifCore, so a record must meet every cdifCore requirement: identity,
 name, dates, license and access, agents, distributions and the catalog record. Those
 properties are not repeated here. See the
-**[cdifCore implementation guide](https://w3id.org/cdif/core/1.1/guide)** for them, and
-the [cdifDiscovery implementation guide](https://w3id.org/cdif/discovery/1.1/guide) for
+**[cdifCore implementation guide](https://w3id.org/cdif/core/2.0/guide)** for them, and
+the [cdifDiscovery implementation guide](https://w3id.org/cdif/discovery/2.0/guide) for
 the discovery properties (`schema:measurementTechnique`, `schema:variableMeasured`,
 spatial and temporal coverage) of a record that also claims discovery.
 
