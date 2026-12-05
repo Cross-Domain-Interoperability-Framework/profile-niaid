@@ -32,7 +32,7 @@ repository the portal harvests, before and after conversion.
 
 # Conformance
 
-A resource conforms to the CDIF NIAID profile when its catalog record declares conformance to the profile identifier. The catalog record is carried on `schema:subjectOf` as a `dcat:CatalogRecord`:
+A resource conforms to the CDIF NIAID profile when its catalogue record declares conformance to the profile identifier. The catalogue record is carried on `schema:subjectOf` as a `dcat:CatalogRecord`:
 
 ```json
 "schema:subjectOf": {
@@ -55,7 +55,7 @@ Two validators ship with this repository:
 - **JSON Schema** — `cdifNIAIDStructuredSchema.json` (Draft 2020-12), generated from the source register.
 - **SHACL** — `niaidRules.shacl`, a self-contained shapes graph merged from every composing building block plus the profile-level shapes.
 
-The JSON Schema applies to a record **after framing**: the CDIF frame selects the dataset node and wraps multi-valued properties as arrays. `ConformanceValidate.py`, in the [validation](https://github.com/Cross-Domain-Interoperability-Framework/validation) repository, frames the record. It then validates it against the schema and SHACL of every conformance URI the record's catalog record declares, fetched through w3id:
+The JSON Schema applies to a record **after framing**: the CDIF frame selects the dataset node and wraps multi-valued properties as arrays. `ConformanceValidate.py`, in the [validation](https://github.com/Cross-Domain-Interoperability-Framework/validation) repository, frames the record. It then validates it against the schema and SHACL of every conformance URI the record's catalogue record declares, fetched through w3id:
 
 ```bash
 python ConformanceValidate.py examples/exampleCDIFniaid.json -v
@@ -71,7 +71,7 @@ pyshacl -s niaidRules.shacl -i rdfs -w -df json-ld examples/exampleCDIFniaid.jso
 
 Validation is **open-world**: properties not described by the profile are allowed.
 
-# Provenance of the artifacts
+# Provenance of the artefacts
 
 The schema and SHACL files are generated from the canonical source register, [metadataBuildingBlocks](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks):
 
@@ -144,7 +144,7 @@ The cdifniaid terms:
 | `cdifniaid:projectNumSplit` | `schema:MonetaryGrant` | object | The parts of an NIH project number such as `5R01AI012345-03`, in the seven terms below |
 | `cdifniaid:applTypeCode` | project number | text | Application type, e.g. `5` for a non-competing continuation |
 | `cdifniaid:activityCode` | project number | text | Activity code, e.g. `R01` |
-| `cdifniaid:icCode` | project number | text | The NIH institute or center, e.g. `AI` for NIAID |
+| `cdifniaid:icCode` | project number | text | The NIH institute or centre, e.g. `AI` for NIAID |
 | `cdifniaid:serialNum` | project number | text | Serial number of the grant, e.g. `012345` |
 | `cdifniaid:supportYear` | project number | text | Year of support, e.g. `03` |
 | `cdifniaid:fullSupportYear` | project number | text | Year of support with any suffix |
@@ -153,7 +153,7 @@ The cdifniaid terms:
 # Properties from cdifCore
 
 cdifNIAID composes cdifCore, so a record must meet every cdifCore requirement: identity,
-name, dates, license and access, agents, distributions and the catalog record. Those
+name, dates, licence and access, agents, distributions and the catalogue record. Those
 properties are not repeated here. See the
 **[cdifCore implementation guide](https://w3id.org/cdif/core/2.0/guide)** for them, and
 the [cdifDiscovery implementation guide](https://w3id.org/cdif/discovery/2.0/guide) for
@@ -172,8 +172,8 @@ one-element array to its value.
 
 | Property | Value | Meaning |
 |---|---|---|
-| `schema:includedInDataCatalog` | [NIAID data catalog](#schemadatacatalog) or `@id` reference | The repositories holding the dataset, which the portal aggregates from |
-| `schema:subjectOf` / `dcterms:conformsTo` | contains `{"@id": "https://w3id.org/cdif/niaid/1.0"}` | The catalog record declares the profile ([Conformance](#conformance)) |
+| `schema:includedInDataCatalog` | [NIAID data catalogue](#schemadatacatalog) or `@id` reference | The repositories holding the dataset, which the portal aggregates from |
+| `schema:subjectOf` / `dcterms:conformsTo` | contains `{"@id": "https://w3id.org/cdif/niaid/1.0"}` | The catalogue record declares the profile ([Conformance](#conformance)) |
 
 ## NIAID properties
 
@@ -183,7 +183,7 @@ one-element array to its value.
 | `nde:species` | [NIAID defined terms](#schemadefinedterm) | Host organisms associated with the dataset, e.g. Homo sapiens (the NIAID Blueprint's host); the pathogen is in `schema:infectiousAgent` |
 | `nde:nctid` | text, `NCT` and eight digits | ClinicalTrials.gov identifier of the study |
 | `nde:citedBy` | text or [cited work](#schemacreativework) | Works that cite the dataset |
-| `nde:curatedBy` | [curator](#curator) | Who curated the record, and from which version of their catalog |
+| `nde:curatedBy` | [curator](#curator) | Who curated the record, and from which version of their catalogue |
 | `nde:isBasisFor` | [related resource](#related-resource) | Resources based on this dataset |
 | `nde:sample` | [sample or sample collection](#samples) | The samples used to generate the dataset, or a collection of them |
 | `bios:alternateIdentifier` | text | Identifiers beyond the one `schema:identifier` holds |
@@ -268,15 +268,15 @@ Used for `schema:includedInDataCatalog`.
 
 | Property | Value | Meaning |
 |---|---|---|
-| `schema:archivedAt` | URL | The dataset's page in this catalog |
-| `nde:versionDate` | date | The date of the version of the catalog the portal harvested |
+| `schema:archivedAt` | URL | The dataset's page in this catalogue |
+| `nde:versionDate` | date | The date of the version of the catalogue the portal harvested |
 
 ## Curator
 
 The value of `nde:curatedBy`, on the dataset or on a defined term: an agent, software
-application or catalog. The portal types it as `schema:SoftwareApplication`,
+application or catalogue. The portal types it as `schema:SoftwareApplication`,
 `schema:Organization` or `schema:DataCatalog`, so the type is not constrained. It has
-`schema:name`, `schema:url`, `schema:dateModified` and, for a catalog, `nde:versionDate`.
+`schema:name`, `schema:url`, `schema:dateModified` and, for a catalogue, `nde:versionDate`.
 
 ## Related resource
 
@@ -307,8 +307,8 @@ each element with an `sh:Warning`: a record learns what it lacks against the Blu
 without failing cdifNIAID, because CDIF does not require them all.
 
 The converter adds the Blueprint's default identifiers where it can by exact match: an
-SPDX identifier for a Creative Commons or SPDX license, a ROR id for a named funder or
-organization author, and an ISO 3166 code for a place named as a country. The converter
+SPDX identifier for a Creative Commons or SPDX licence, a ROR id for a named funder or
+organisation author, and an ISO 3166 code for a place named as a country. The converter
 can also write a record as an instance of GO FAIR US's CEDAR template for the Blueprint
 and report how complete it is; see
 [converters/NIAID/blueprintCEDAR](https://github.com/Cross-Domain-Interoperability-Framework/converters/tree/main/NIAID/blueprintCEDAR).
@@ -319,7 +319,7 @@ Some names in the portal's JSON have no property in this profile. The converter 
 them into CDIF constructs instead:
 
 - The `fromGPT`, `fromPMID`, `fromEXTRACT` and `fromNCT` flags become one sentence each
-  ("Metadata source from GPT.") on the catalog record's description.
+  ("Metadata source from GPT.") on the catalogue record's description.
 - A term's `classification` becomes a keyword, and its `displayName` its
   `schema:alternateName`.
 - A person's `role` becomes a `schema:contributor` that is a `schema:Role` holding the
