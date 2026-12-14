@@ -137,7 +137,7 @@ The cdifniaid terms:
 
 | Term | On | Value | Definition |
 |---|---|---|---|
-| `cdifniaid:assayformat` | dataset | text | The assay format, as the portal gives it |
+| `cdifniaid:assayformat` | dataset | array of text or terms | The assay format, as the portal gives it |
 | `cdifniaid:publication` | dataset | text, digits | PubMed id of a publication about the dataset |
 | `cdifniaid:correctionApproved` | `schema:sourceOrganization` | boolean | A correction to the portal's record of the project has been approved |
 | `cdifniaid:commonName` | `schema:DefinedTerm` | text | The common name of a taxon, e.g. Human for Homo sapiens |
@@ -187,7 +187,7 @@ one-element array to its value.
 | `nde:isBasisFor` | [related resource](#related-resource) | Resources based on this dataset |
 | `nde:sample` | [sample or sample collection](#samples) | The samples used to generate the dataset, or a collection of them |
 | `bios:alternateIdentifier` | text | Identifiers beyond the one `schema:identifier` holds |
-| `cdifniaid:assayformat` | text | The assay format, as the portal gives it |
+| `cdifniaid:assayformat` | array; each item text, a reference, or a defined term | The assay format, as the portal gives it. Always an array, also for one value |
 | `cdifniaid:publication` | text, digits | PubMed ids of publications about the dataset |
 
 ## NIAID detail on schema.org properties
